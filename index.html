@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modern MCQ Platform</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">QuizLab</div>
+      <nav class="top-actions">
+        <button id="open-dashboard" class="btn ghost">Dashboard</button>
+        <button id="open-profile" class="btn">Profile</button>
+      </nav>
+    </header>
+
+    <main class="main-grid">
+      <!-- LEFT: Category / Start -->
+      <section class="panel categories-panel">
+        <h2>Choose a Category</h2>
+        <div class="cards" id="category-list">
+          <!-- category cards inserted by JS -->
+        </div>
+
+        <div class="start-area">
+          <button id="start-exam" class="btn primary" disabled>Start Exam</button>
+          <small class="hint">Select a category to enable Start</small>
+        </div>
+
+        <div class="recent-activities">
+          <h3>Recent Activities</h3>
+          <ul id="recent-list" class="recent-list">
+            <!-- recent activity items -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIGHT: Dashboard -->
+      <section class="panel dashboard-panel hide" id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="dashboard-cards" id="dashboard-cards">
+          <!-- stats inserted by JS -->
+        </div>
+
+        <div class="results-log">
+          <h3>Attempts Log</h3>
+          <table class="log-table" id="attempts-table">
+            <thead>
+              <tr><th>Date</th><th>Category</th><th>Score</th><th>Questions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="dashboard-actions">
+          <button id="clear-data" class="btn ghost">Clear Data</button>
+          <button id="close-dashboard" class="btn">Close</button>
+        </div>
+      </section>
+
+      <!-- Quiz / Display Container -->
+      <section class="panel quiz-panel hide" id="quiz-screen">
+        <div class="quiz-header">
+          <div class="q-count"><span id="current-q">1</span> of <span id="total-q">3</span></div>
+          <div class="timer"><span id="timer-icon">⏱</span> <span class="time-left" id="time-left">10s</span></div>
+        </div>
+
+        <div id="container" class="quiz-container"></div>
+
+        <div class="quiz-controls">
+          <button id="next-button" class="btn primary">Next</button>
+          <button id="cancel-quiz" class="btn ghost">Cancel</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Start Screen / Landing -->
+    <div class="start-screen" id="start-screen">
+      <div class="glass">
+        <h1>Welcome to QuizLab</h1>
+        <p>Set your profile, pick a category and begin the exam. Your results will appear on the dashboard.</p>
+        <div class="start-buttons">
+          <button id="to-main" class="btn primary">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal hide" id="profile-modal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Set Profile</h3>
+        <label>
+          Name
+          <input id="profile-name" type="text" placeholder="Your name" />
+        </label>
+        <label>
+          Choose Avatar
+          <select id="profile-avatar">
+            <option value="🧑">🧑 Default</option>
+            <option value="🧑‍💻">🧑‍💻 Developer</option>
+            <option value="🧠">🧠 Brainy</option>
+            <option value="🎓">🎓 Scholar</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button id="save-profile" class="btn primary">Save</button>
+          <button id="close-profile" class="btn ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Score Container -->
+    <div class="score-container hide" id="score-container">
+      <div class="score-card">
+        <h2>Result</h2>
+        <p id="user-score">You scored 0 / 0</p>
+        <div class="score-actions">
+          <button id="view-dashboard" class="btn">View Dashboard</button>
+          <button id="restart" class="btn primary">Take Another</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
